@@ -1,0 +1,595 @@
+[p GLOBOPT AUTOSTATIC IEEE_FLT IEEE_DBL LFSROK ]
+[d version 1.1 ]
+[d edition pro ]
+[d chip 18F4520 ]
+[d frameptr 4065 ]
+"24 C:\Users\chels\MPLABXProjects\Pinball.X\game.c
+[e E36 . `uc
+MENU 0
+CLASSIC 1
+TIME_ATTACK 2
+GAME_OVER 3
+]
+"43
+[e E41 . `uc
+READY 0
+PLAYING 1
+RETURNING 2
+COLLECTED 3
+]
+"31 C:\Users\chels\MPLABXProjects\Pinball.X\display.c
+[e E3019 . `uc
+MENU 0
+CLASSIC 1
+TIME_ATTACK 2
+GAME_OVER 3
+]
+"7 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\__lldiv.c
+[v ___lldiv __lldiv `(ul  1 e 4 0 ]
+"193 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\doprnt.c
+[v _pad pad `(i  1 s 2 pad ]
+"476
+[v _ctoa ctoa `(i  1 s 2 ctoa ]
+"942
+[v _stoa stoa `(i  1 s 2 stoa ]
+"1001
+[v _utoa utoa `(i  1 s 2 utoa ]
+"1158
+[v _read_prec_or_width read_prec_or_width `(i  1 s 2 read_prec_or_width ]
+"1177
+[v _vfpfcnvrt vfpfcnvrt `(i  1 s 2 vfpfcnvrt ]
+"1817
+[v _vfprintf vfprintf `(i  1 e 2 0 ]
+"4 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\fleq.c
+[v ___fleq __fleq `(b  1 e 0 0 ]
+"62 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\float.c
+[v ___ftpack __ftpack `(f  1 e 4 0 ]
+"86 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\ftadd.c
+[v ___ftadd __ftadd `(f  1 e 4 0 ]
+"54 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\ftdiv.c
+[v ___ftdiv __ftdiv `(f  1 e 4 0 ]
+"62 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\ftmul.c
+[v ___ftmul __ftmul `(f  1 e 4 0 ]
+"19 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\ftsub.c
+[v ___ftsub __ftsub `(f  1 e 4 0 ]
+"7 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\llmod.c
+[v ___llmod __llmod `(ul  1 e 4 0 ]
+"7 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\lwdiv.c
+[v ___lwdiv __lwdiv `(ui  1 e 2 0 ]
+"7 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\lwmod.c
+[v ___lwmod __lwmod `(ui  1 e 2 0 ]
+"8 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\nf_fputc.c
+[v _fputc fputc `(i  1 e 2 0 ]
+"8 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\nf_fputs.c
+[v _fputs fputs `(i  1 e 2 0 ]
+"9 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\nf_sprintf.c
+[v _sprintf sprintf `(i  1 e 2 0 ]
+"7 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\putch.c
+[v _putch putch `(v  1 e 1 0 ]
+"10 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\sprcadd.c
+[v ___fladd __fladd `(d  1 e 4 0 ]
+"245
+[v ___flsub __flsub `(d  1 e 4 0 ]
+"11 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\sprcdiv.c
+[v ___fldiv __fldiv `(d  1 e 4 0 ]
+"8 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\sprcmul.c
+[v ___flmul __flmul `(d  1 e 4 0 ]
+"5 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\strlen.c
+[v _strlen strlen `(ui  1 e 2 0 ]
+"15 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\Umul32.c
+[v ___lmul __lmul `(ul  1 e 4 0 ]
+"91 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\Umul64.c
+[v ___omul __omul `(uo  1 e 8 0 ]
+"20 C:\Users\chels\MPLABXProjects\Pinball.X\display.c
+[v _display display `(v  1 e 1 0 ]
+"7 C:\Users\chels\MPLABXProjects\Pinball.X\game.c
+[v _scan scan `(uc  1 s 1 scan ]
+"20
+[v _finish finish `(v  1 s 1 finish ]
+"28
+[v _tick tick `(v  1 e 1 0 ]
+"6 C:\Users\chels\MPLABXProjects\Pinball.X\main.c
+[v _receive receive `(uc  1 s 1 receive ]
+"18
+[v _interrupt_handler interrupt_handler `IIH(v  1 e 1 0 ]
+"25
+[v _main main `(v  1 e 1 0 ]
+"269 C:\Program Files\Microchip\xc8\v3.00\pic\include\proc/pic18f4520.h
+[v _PORTB PORTB `VEuc  1 e 1 @3969 ]
+"1697
+[v _TRISB TRISB `VEuc  1 e 1 @3987 ]
+[s S154 . 1 `uc 1 TRISC0 1 0 :1:0 
+`uc 1 TRISC1 1 0 :1:1 
+`uc 1 TRISC2 1 0 :1:2 
+`uc 1 TRISC3 1 0 :1:3 
+`uc 1 TRISC4 1 0 :1:4 
+`uc 1 TRISC5 1 0 :1:5 
+`uc 1 TRISC6 1 0 :1:6 
+`uc 1 TRISC7 1 0 :1:7 
+]
+"1951
+[s S163 . 1 `uc 1 RC0 1 0 :1:0 
+`uc 1 RC1 1 0 :1:1 
+`uc 1 RC2 1 0 :1:2 
+`uc 1 RC3 1 0 :1:3 
+`uc 1 RC4 1 0 :1:4 
+`uc 1 RC5 1 0 :1:5 
+`uc 1 RC6 1 0 :1:6 
+`uc 1 RC7 1 0 :1:7 
+]
+[u S172 . 1 `S154 1 . 1 0 `S163 1 . 1 0 ]
+[v _TRISCbits TRISCbits `VES172  1 e 1 @3988 ]
+[s S313 . 1 `uc 1 TMR1IE 1 0 :1:0 
+`uc 1 TMR2IE 1 0 :1:1 
+`uc 1 CCP1IE 1 0 :1:2 
+`uc 1 SSPIE 1 0 :1:3 
+`uc 1 TXIE 1 0 :1:4 
+`uc 1 RCIE 1 0 :1:5 
+`uc 1 ADIE 1 0 :1:6 
+`uc 1 PSPIE 1 0 :1:7 
+]
+"2614
+[s S322 . 1 `uc 1 . 1 0 :4:0 
+`uc 1 TX1IE 1 0 :1:4 
+`uc 1 RC1IE 1 0 :1:5 
+]
+[u S326 . 1 `S313 1 . 1 0 `S322 1 . 1 0 ]
+[v _PIE1bits PIE1bits `VES326  1 e 1 @3997 ]
+[s S78 . 1 `uc 1 TMR1IF 1 0 :1:0 
+`uc 1 TMR2IF 1 0 :1:1 
+`uc 1 CCP1IF 1 0 :1:2 
+`uc 1 SSPIF 1 0 :1:3 
+`uc 1 TXIF 1 0 :1:4 
+`uc 1 RCIF 1 0 :1:5 
+`uc 1 ADIF 1 0 :1:6 
+`uc 1 PSPIF 1 0 :1:7 
+]
+"2691
+[s S87 . 1 `uc 1 . 1 0 :4:0 
+`uc 1 TX1IF 1 0 :1:4 
+`uc 1 RC1IF 1 0 :1:5 
+]
+[u S91 . 1 `S78 1 . 1 0 `S87 1 . 1 0 ]
+[v _PIR1bits PIR1bits `VES91  1 e 1 @3998 ]
+"3108
+[v _RCSTA RCSTA `VEuc  1 e 1 @4011 ]
+[s S24 . 1 `uc 1 RX9D 1 0 :1:0 
+`uc 1 OERR 1 0 :1:1 
+`uc 1 FERR 1 0 :1:2 
+`uc 1 ADDEN 1 0 :1:3 
+`uc 1 CREN 1 0 :1:4 
+`uc 1 SREN 1 0 :1:5 
+`uc 1 RX9 1 0 :1:6 
+`uc 1 SPEN 1 0 :1:7 
+]
+"3149
+[s S33 . 1 `uc 1 . 1 0 :3:0 
+`uc 1 ADEN 1 0 :1:3 
+]
+[s S36 . 1 `uc 1 . 1 0 :5:0 
+`uc 1 SRENA 1 0 :1:5 
+]
+[s S39 . 1 `uc 1 . 1 0 :6:0 
+`uc 1 RC8_9 1 0 :1:6 
+]
+[s S42 . 1 `uc 1 . 1 0 :6:0 
+`uc 1 RC9 1 0 :1:6 
+]
+[s S45 . 1 `uc 1 RCD8 1 0 :1:0 
+]
+[u S47 . 1 `S24 1 . 1 0 `S33 1 . 1 0 `S36 1 . 1 0 `S39 1 . 1 0 `S42 1 . 1 0 `S45 1 . 1 0 ]
+[v _RCSTAbits RCSTAbits `VES47  1 e 1 @4011 ]
+"3318
+[v _TXSTA TXSTA `VEuc  1 e 1 @4012 ]
+"3574
+[v _TXREG TXREG `VEuc  1 e 1 @4013 ]
+"3586
+[v _RCREG RCREG `VEuc  1 e 1 @4014 ]
+"3598
+[v _SPBRG SPBRG `VEuc  1 e 1 @4015 ]
+"3610
+[v _SPBRGH SPBRGH `VEuc  1 e 1 @4016 ]
+[s S194 . 1 `uc 1 ABDEN 1 0 :1:0 
+`uc 1 WUE 1 0 :1:1 
+`uc 1 . 1 0 :1:2 
+`uc 1 BRG16 1 0 :1:3 
+`uc 1 TXCKP 1 0 :1:4 
+`uc 1 RXDTP 1 0 :1:5 
+`uc 1 RCIDL 1 0 :1:6 
+`uc 1 ABDOVF 1 0 :1:7 
+]
+"4255
+[s S203 . 1 `uc 1 . 1 0 :4:0 
+`uc 1 SCKP 1 0 :1:4 
+`uc 1 . 1 0 :1:5 
+`uc 1 RCMT 1 0 :1:6 
+]
+[s S208 . 1 `uc 1 . 1 0 :5:0 
+`uc 1 RXCKP 1 0 :1:5 
+]
+[s S211 . 1 `uc 1 . 1 0 :1:0 
+`uc 1 W4E 1 0 :1:1 
+]
+[u S214 . 1 `S194 1 . 1 0 `S203 1 . 1 0 `S208 1 . 1 0 `S211 1 . 1 0 ]
+[v _BAUDCONbits BAUDCONbits `VES214  1 e 1 @4024 ]
+"4688
+[v _ADCON1 ADCON1 `VEuc  1 e 1 @4033 ]
+"5313
+[v _T2CON T2CON `VEuc  1 e 1 @4042 ]
+"5411
+[v _PR2 PR2 `VEuc  1 e 1 @4043 ]
+"5521
+[v _TMR2 TMR2 `VEuc  1 e 1 @4044 ]
+[s S244 . 1 `uc 1 NOT_BOR 1 0 :1:0 
+]
+"5695
+[s S246 . 1 `uc 1 . 1 0 :1:0 
+`uc 1 NOT_POR 1 0 :1:1 
+]
+[s S249 . 1 `uc 1 . 1 0 :2:0 
+`uc 1 NOT_PD 1 0 :1:2 
+]
+[s S252 . 1 `uc 1 . 1 0 :3:0 
+`uc 1 NOT_TO 1 0 :1:3 
+]
+[s S255 . 1 `uc 1 . 1 0 :4:0 
+`uc 1 NOT_RI 1 0 :1:4 
+]
+[s S258 . 1 `uc 1 nBOR 1 0 :1:0 
+`uc 1 nPOR 1 0 :1:1 
+`uc 1 nPD 1 0 :1:2 
+`uc 1 nTO 1 0 :1:3 
+`uc 1 nRI 1 0 :1:4 
+`uc 1 . 1 0 :1:5 
+`uc 1 SBOREN 1 0 :1:6 
+`uc 1 IPEN 1 0 :1:7 
+]
+[s S267 . 1 `uc 1 BOR 1 0 :1:0 
+`uc 1 POR 1 0 :1:1 
+`uc 1 PD 1 0 :1:2 
+`uc 1 TO 1 0 :1:3 
+`uc 1 RI 1 0 :1:4 
+]
+[u S273 . 1 `S244 1 . 1 0 `S246 1 . 1 0 `S249 1 . 1 0 `S252 1 . 1 0 `S255 1 . 1 0 `S258 1 . 1 0 `S267 1 . 1 0 ]
+[v _RCONbits RCONbits `VES273  1 e 1 @4048 ]
+"6083
+[v _OSCCON OSCCON `VEuc  1 e 1 @4051 ]
+[s S119 . 1 `uc 1 . 1 0 :7:0 
+`uc 1 NOT_RBPU 1 0 :1:7 
+]
+"6645
+[s S122 . 1 `uc 1 RBIP 1 0 :1:0 
+`uc 1 . 1 0 :1:1 
+`uc 1 TMR0IP 1 0 :1:2 
+`uc 1 . 1 0 :1:3 
+`uc 1 INTEDG2 1 0 :1:4 
+`uc 1 INTEDG1 1 0 :1:5 
+`uc 1 INTEDG0 1 0 :1:6 
+`uc 1 nRBPU 1 0 :1:7 
+]
+[s S131 . 1 `uc 1 . 1 0 :7:0 
+`uc 1 RBPU 1 0 :1:7 
+]
+[u S134 . 1 `S119 1 . 1 0 `S122 1 . 1 0 `S131 1 . 1 0 ]
+[v _INTCON2bits INTCON2bits `VES134  1 e 1 @4081 ]
+[s S343 . 1 `uc 1 RBIF 1 0 :1:0 
+`uc 1 INT0IF 1 0 :1:1 
+`uc 1 TMR0IF 1 0 :1:2 
+`uc 1 RBIE 1 0 :1:3 
+`uc 1 INT0IE 1 0 :1:4 
+`uc 1 TMR0IE 1 0 :1:5 
+`uc 1 PEIE_GIEL 1 0 :1:6 
+`uc 1 GIE_GIEH 1 0 :1:7 
+]
+"6722
+[s S352 . 1 `uc 1 . 1 0 :1:0 
+`uc 1 INT0F 1 0 :1:1 
+`uc 1 T0IF 1 0 :1:2 
+`uc 1 . 1 0 :1:3 
+`uc 1 INT0E 1 0 :1:4 
+`uc 1 T0IE 1 0 :1:5 
+`uc 1 PEIE 1 0 :1:6 
+`uc 1 GIE 1 0 :1:7 
+]
+[s S361 . 1 `uc 1 . 1 0 :6:0 
+`uc 1 GIEL 1 0 :1:6 
+`uc 1 GIEH 1 0 :1:7 
+]
+[u S365 . 1 `S343 1 . 1 0 `S352 1 . 1 0 `S361 1 . 1 0 ]
+[v _INTCONbits INTCONbits `VES365  1 e 1 @4082 ]
+"153 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\doprnt.c
+[v _prec prec `i  1 s 2 prec ]
+[v _width width `i  1 s 2 width ]
+"154
+[v _flags flags `uc  1 s 1 flags ]
+"185
+[v _dbuf dbuf `[32]uc  1 s 32 dbuf ]
+"189
+[v _nout nout `i  1 s 2 nout ]
+"13 C:\Users\chels\MPLABXProjects\Pinball.X\display.c
+[v _buf buf `[480]uc  1 s 480 buf ]
+"14
+[v _pos pos `us  1 s 2 pos ]
+[s S470 . 16 `uc 1 state 1 0 `uc 1 mode 1 1 `uc 1 ball 1 2 `uc 1 lives 1 3 `uc 1 event 1 4 `uc 1 record 1 5 `us 1 seconds 2 6 `ul 1 score 4 8 `ul 1 best 4 12 ]
+"15
+[v _old old `S470  1 s 16 old ]
+"16
+[v _screen screen `uc  1 s 1 screen ]
+[v _force force `uc  1 s 1 force ]
+"17
+[v _status status `C[4]*.32Cuc  1 s 8 status ]
+"18
+[v _points points `C[4]ui  1 s 8 points ]
+[s S470 . 16 `uc 1 state 1 0 `uc 1 mode 1 1 `uc 1 ball 1 2 `uc 1 lives 1 3 `uc 1 event 1 4 `uc 1 record 1 5 `us 1 seconds 2 6 `ul 1 score 4 8 `ul 1 best 4 12 ]
+"2 C:\Users\chels\MPLABXProjects\Pinball.X\game.c
+[v _game game `VES470  1 e 16 0 ]
+"3
+[v _records records `[3]ul  1 s 12 records ]
+"4
+[v _elapsed elapsed `us  1 s 2 elapsed ]
+[v _ready_ms ready_ms `us  1 s 2 ready_ms ]
+"5
+[v _down down `uc  1 s 1 down ]
+[v _debounce debounce `[8]uc  1 s 8 debounce ]
+"25 C:\Users\chels\MPLABXProjects\Pinball.X\main.c
+[v _main main `(v  1 e 1 0 ]
+{
+"46
+} 0
+"20 C:\Users\chels\MPLABXProjects\Pinball.X\display.c
+[v _display display `(v  1 e 1 0 ]
+{
+"50
+[v display@i i `ui  1 a 2 20 ]
+"49
+[v display@n n `i  1 a 2 18 ]
+[s S470 . 16 `uc 1 state 1 0 `uc 1 mode 1 1 `uc 1 ball 1 2 `uc 1 lives 1 3 `uc 1 event 1 4 `uc 1 record 1 5 `us 1 seconds 2 6 `ul 1 score 4 8 `ul 1 best 4 12 ]
+"25
+[v display@g g `S470  1 a 16 22 ]
+"31
+[v display@mode mode `*.32Cuc  1 a 2 16 ]
+"63
+} 0
+"9 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\nf_sprintf.c
+[v _sprintf sprintf `(i  1 e 2 0 ]
+{
+[u S1100 . 2 `*.39uc 1 buffer 2 0 `*.39Cuc 1 source 2 0 ]
+"13
+[s S1103 _IO_FILE 11 `S1100 1 . 2 0 `i 1 count 2 2 `[3]uc 1 ungetbuf 3 4 `i 1 ungetcnt 2 7 `i 1 limit 2 9 ]
+[v sprintf@f f `S1103  1 a 11 3 ]
+"11
+[v sprintf@ret ret `i  1 a 2 0 ]
+"12
+[v sprintf@ap ap `[1]*.30v  1 a 1 2 ]
+"9
+[v sprintf@s s `*.39uc  1 p 2 68 ]
+[v sprintf@fmt fmt `*.32Cuc  1 p 2 70 ]
+"23
+} 0
+"1817 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\doprnt.c
+[v _vfprintf vfprintf `(i  1 e 2 0 ]
+{
+"1820
+[v vfprintf@cfmt cfmt `*.32uc  1 a 2 66 ]
+[s S1135 _IO_FILE 0 ]
+"1817
+[v vfprintf@fp fp `*.30S1135  1 p 1 62 ]
+[v vfprintf@fmt fmt `*.32Cuc  1 p 2 63 ]
+[v vfprintf@ap ap `*.30*.30v  1 p 1 65 ]
+"1840
+} 0
+"1177
+[v _vfpfcnvrt vfpfcnvrt `(i  1 s 2 vfpfcnvrt ]
+{
+[u S1159 . 4 `l 1 sint 4 0 `ul 1 uint 4 0 `d 1 f 4 0 ]
+"1188
+[v vfpfcnvrt@convarg convarg `S1159  1 a 4 54 ]
+"1179
+[v vfpfcnvrt@cp cp `*.32uc  1 a 2 60 ]
+[v vfpfcnvrt@c c `uc  1 a 1 59 ]
+"1180
+[v vfpfcnvrt@done done `a  1 a 1 58 ]
+[s S1135 _IO_FILE 0 ]
+"1177
+[v vfpfcnvrt@fp fp `*.30S1135  1 p 1 48 ]
+[v vfpfcnvrt@fmt fmt `*.30*.32uc  1 p 1 49 ]
+[v vfpfcnvrt@ap ap `*.39*.30v  1 p 2 50 ]
+"1814
+} 0
+"1001
+[v _utoa utoa `(i  1 s 2 utoa ]
+{
+"1003
+[v utoa@i i `i  1 a 2 46 ]
+[v utoa@w w `i  1 a 2 44 ]
+"1007
+[v utoa@p p `a  1 a 1 43 ]
+[s S1135 _IO_FILE 0 ]
+"1001
+[v utoa@fp fp `*.30S1135  1 p 1 38 ]
+[v utoa@d d `ul  1 p 4 39 ]
+"1047
+} 0
+"193
+[v _pad pad `(i  1 s 2 pad ]
+{
+"195
+[v pad@i i `i  1 a 2 36 ]
+[s S1135 _IO_FILE 0 ]
+"193
+[v pad@fp fp `*.30S1135  1 p 1 31 ]
+[v pad@buf buf `*.30uc  1 p 1 32 ]
+[v pad@p p `i  1 p 2 33 ]
+"226
+} 0
+"5 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\strlen.c
+[v _strlen strlen `(ui  1 e 2 0 ]
+{
+"7
+[v strlen@a a `*.30Cuc  1 a 1 20 ]
+"5
+[v strlen@s s `*.30Cuc  1 p 1 18 ]
+"12
+} 0
+"8 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\nf_fputs.c
+[v _fputs fputs `(i  1 e 2 0 ]
+{
+"11
+[v fputs@i i `i  1 a 2 29 ]
+"10
+[v fputs@c c `uc  1 a 1 28 ]
+"8
+[v fputs@s s `*.30Cuc  1 p 1 26 ]
+[u S1100 . 2 `*.39uc 1 buffer 2 0 `*.39Cuc 1 source 2 0 ]
+[s S1103 _IO_FILE 11 `S1100 1 . 2 0 `i 1 count 2 2 `[3]uc 1 ungetbuf 3 4 `i 1 ungetcnt 2 7 `i 1 limit 2 9 ]
+[v fputs@fp fp `*.30S1103  1 p 1 27 ]
+"19
+} 0
+"7 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\llmod.c
+[v ___llmod __llmod `(ul  1 e 4 0 ]
+{
+"10
+[v ___llmod@counter counter `uc  1 a 1 26 ]
+"7
+[v ___llmod@dividend dividend `ul  1 p 4 18 ]
+[v ___llmod@divisor divisor `ul  1 p 4 22 ]
+"25
+} 0
+"7 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\__lldiv.c
+[v ___lldiv __lldiv `(ul  1 e 4 0 ]
+{
+"10
+[v ___lldiv@quotient quotient `ul  1 a 4 26 ]
+"11
+[v ___lldiv@counter counter `uc  1 a 1 30 ]
+"7
+[v ___lldiv@dividend dividend `ul  1 p 4 18 ]
+[v ___lldiv@divisor divisor `ul  1 p 4 22 ]
+"30
+} 0
+"942 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\doprnt.c
+[v _stoa stoa `(i  1 s 2 stoa ]
+{
+"945
+[v stoa@l l `i  1 a 2 37 ]
+"944
+[v stoa@cp cp `*.35uc  1 a 2 35 ]
+"947
+[v stoa@w w `i  1 a 2 33 ]
+"945
+[v stoa@p p `i  1 a 2 31 ]
+[s S1135 _IO_FILE 0 ]
+"942
+[v stoa@fp fp `*.30S1135  1 p 1 26 ]
+[v stoa@s s `*.35uc  1 p 2 27 ]
+"997
+} 0
+"1158
+[v _read_prec_or_width read_prec_or_width `(i  1 s 2 read_prec_or_width ]
+{
+"1164
+[v read_prec_or_width@c c `uc  1 a 1 22 ]
+"1159
+[v read_prec_or_width@n n `i  1 a 2 23 ]
+"1158
+[v read_prec_or_width@fmt fmt `*.30*.32Cuc  1 p 1 18 ]
+[v read_prec_or_width@ap ap `*.30[1]*.30v  1 p 1 19 ]
+"1171
+} 0
+"476
+[v _ctoa ctoa `(i  1 s 2 ctoa ]
+{
+"478
+[v ctoa@w w `i  1 a 2 31 ]
+[v ctoa@l l `i  1 a 2 29 ]
+[s S1135 _IO_FILE 0 ]
+"476
+[v ctoa@fp fp `*.30S1135  1 p 1 26 ]
+[v ctoa@c c `uc  1 p 1 27 ]
+"509
+} 0
+"8 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\nf_fputc.c
+[v _fputc fputc `(i  1 e 2 0 ]
+{
+[v fputc@c c `i  1 p 2 18 ]
+[u S1100 . 2 `*.39uc 1 buffer 2 0 `*.39Cuc 1 source 2 0 ]
+[s S1103 _IO_FILE 11 `S1100 1 . 2 0 `i 1 count 2 2 `[3]uc 1 ungetbuf 3 4 `i 1 ungetcnt 2 7 `i 1 limit 2 9 ]
+[v fputc@fp fp `*.30S1103  1 p 1 20 ]
+"24
+} 0
+"7 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\putch.c
+[v _putch putch `(v  1 e 1 0 ]
+{
+"9
+} 0
+"7 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\lwmod.c
+[v ___lwmod __lwmod `(ui  1 e 2 0 ]
+{
+"10
+[v ___lwmod@counter counter `uc  1 a 1 22 ]
+"7
+[v ___lwmod@dividend dividend `ui  1 p 2 18 ]
+[v ___lwmod@divisor divisor `ui  1 p 2 20 ]
+"25
+} 0
+"7 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\lwdiv.c
+[v ___lwdiv __lwdiv `(ui  1 e 2 0 ]
+{
+"10
+[v ___lwdiv@quotient quotient `ui  1 a 2 23 ]
+"11
+[v ___lwdiv@counter counter `uc  1 a 1 22 ]
+"7
+[v ___lwdiv@dividend dividend `ui  1 p 2 18 ]
+[v ___lwdiv@divisor divisor `ui  1 p 2 20 ]
+"30
+} 0
+"18 C:\Users\chels\MPLABXProjects\Pinball.X\main.c
+[v _interrupt_handler interrupt_handler `IIH(v  1 e 1 0 ]
+{
+"23
+} 0
+"28 C:\Users\chels\MPLABXProjects\Pinball.X\game.c
+[v _tick tick `(v  1 e 1 0 ]
+{
+[v tick@port port `uc  1 p 1 wreg ]
+"42
+[v tick@i i `uc  1 a 1 10 ]
+"30
+[v tick@hit hit `uc  1 a 1 11 ]
+"29
+[v tick@raw raw `uc  1 a 1 9 ]
+"28
+[v tick@port port `uc  1 p 1 wreg ]
+[v tick@key key `uc  1 p 1 5 ]
+[v tick@port port `uc  1 p 1 6 ]
+"76
+} 0
+"7
+[v _scan scan `(uc  1 s 1 scan ]
+{
+[v scan@raw raw `uc  1 p 1 wreg ]
+"9
+[v scan@i i `uc  1 a 1 4 ]
+"8
+[v scan@bit bit `uc  1 a 1 3 ]
+[v scan@edges edges `uc  1 a 1 2 ]
+"7
+[v scan@raw raw `uc  1 p 1 wreg ]
+[v scan@raw raw `uc  1 p 1 1 ]
+"18
+} 0
+"20
+[v _finish finish `(v  1 s 1 finish ]
+{
+"25
+} 0
+"6 C:\Users\chels\MPLABXProjects\Pinball.X\main.c
+[v _receive receive `(uc  1 s 1 receive ]
+{
+"14
+[v receive@key key `uc  1 a 1 3 ]
+"13
+[v receive@bad bad `uc  1 a 1 2 ]
+"16
+} 0

@@ -1,0 +1,761 @@
+Version 4.0 HI-TECH Software Intermediate Code
+"24 ./game.h
+[; ;./game.h: 24: typedef struct {
+[s S1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `uc 1 `us 1 `ul 1 `ul 1 ]
+[n S1 . state mode ball lives event record count quit axis button switches stage reason seconds score best ]
+"3 game.c
+[; ;game.c: 3: volatile Game game = { MENU, CLASSIC };
+[c E36 0 1 2 3 4 .. ]
+[n E36 . MENU CLASSIC TIME_ATTACK GAME_OVER COUNTDOWN  ]
+"36 ./game.h
+[; ;./game.h: 36: void servo_stop(void);
+[v _servo_stop `(v ~T0 @X0 0 ef ]
+"102 game.c
+[; ;game.c: 102:     game.ball = FEEDING;
+[c E42 0 1 2 3 .. ]
+[n E42 . READY PLAYING RETURNING FEEDING  ]
+"34 ./game.h
+[; ;./game.h: 34: void servo_start(void);
+[v _servo_start `(v ~T0 @X0 0 ef ]
+"35
+[; ;./game.h: 35: uint8_t servo_tick(void);
+[v _servo_tick `(uc ~T0 @X0 0 ef ]
+"33
+[; ;./game.h: 33: void servo_prime(void);
+[v _servo_prime `(v ~T0 @X0 0 ef ]
+"3 game.c
+[; ;game.c: 3: volatile Game game = { MENU, CLASSIC };
+[v _game `VS1 ~T0 @X0 1 e ]
+[i _game
+:U ..
+:U ..
+-> . `E36 0 `uc
+-> . `E36 1 `uc
+..
+..
+]
+"4
+[; ;game.c: 4: volatile uint8_t refresh = 1;
+[v _refresh `Vuc ~T0 @X0 1 e ]
+[i _refresh
+-> -> 1 `i `uc
+]
+"7
+[; ;game.c: 7: static uint32_t records[3];
+[v _records `ul ~T0 @X0 -> 3 `i s ]
+"10
+[; ;game.c: 10: static uint16_t elapsed;
+[v _elapsed `us ~T0 @X0 1 s ]
+"13
+[; ;game.c: 13: static uint8_t down, debounce[8];
+[v _down `uc ~T0 @X0 1 s ]
+[v _debounce `uc ~T0 @X0 -> 8 `i s ]
+"16
+[; ;game.c: 16: static uint8_t scan(uint8_t raw) {
+[v _scan `(uc ~T0 @X0 1 sf1`uc ]
+{
+[e :U _scan ]
+[v _raw `uc ~T0 @X0 1 r1 ]
+[f ]
+"17
+[; ;game.c: 17:     uint8_t edges = 0, bit = 1;
+[v _edges `uc ~T0 @X0 1 a ]
+[e = _edges -> -> 0 `i `uc ]
+[v _bit `uc ~T0 @X0 1 a ]
+[e = _bit -> -> 1 `i `uc ]
+"18
+[; ;game.c: 18:     for (uint8_t i = 0; i < 5; i++, bit <<= 1) {
+{
+[v _i `uc ~T0 @X0 1 a ]
+[e = _i -> -> 0 `i `uc ]
+[e $ < -> _i `i -> 5 `i 3  ]
+[e $U 4  ]
+[e :U 3 ]
+{
+"20
+[; ;game.c: 20:         if (!((raw ^ down) & bit))
+[e $ ! ! != & ^ -> _raw `i -> _down `i -> _bit `i -> 0 `i 6  ]
+"21
+[; ;game.c: 21:             debounce[i] = 0;
+[e = *U + &U _debounce * -> _i `ux -> -> # *U &U _debounce `ui `ux -> -> 0 `i `uc ]
+[e $U 7  ]
+"22
+[; ;game.c: 22:         else if (++debounce[i] >= (i >= 3 ? 12 : 5)) {
+[e :U 6 ]
+[e $ ! >= -> =+ *U + &U _debounce * -> _i `ux -> -> # *U &U _debounce `ui `ux -> -> 1 `i `uc `i ? >= -> _i `i -> 3 `i : -> 12 `i -> 5 `i 8  ]
+{
+"23
+[; ;game.c: 23:             debounce[i] = 0;
+[e = *U + &U _debounce * -> _i `ux -> -> # *U &U _debounce `ui `ux -> -> 0 `i `uc ]
+"26
+[; ;game.c: 26:             down ^= bit;
+[e =^ _down -> _bit `uc ]
+"27
+[; ;game.c: 27:             edges |= down & bit;
+[e =| _edges -> & -> _down `i -> _bit `i `uc ]
+"28
+[; ;game.c: 28:         }
+}
+[e :U 8 ]
+[e :U 7 ]
+"29
+[; ;game.c: 29:     }
+}
+[e ; ++ _i -> -> 1 `i `uc =<< _bit -> -> 1 `i `uc ]
+[e $ < -> _i `i -> 5 `i 3  ]
+[e :U 4 ]
+}
+"30
+[; ;game.c: 30:     return edges;
+[e ) _edges ]
+[e $UE 2  ]
+"31
+[; ;game.c: 31: }
+[e :UE 2 ]
+}
+"34
+[; ;game.c: 34: static uint16_t held;
+[v _held `us ~T0 @X0 1 s ]
+"35
+[; ;game.c: 35: static uint8_t axis_ms, direction;
+[v _axis_ms `uc ~T0 @X0 1 s ]
+[v _direction `uc ~T0 @X0 1 s ]
+"36
+[; ;game.c: 36: static uint16_t press_ms;
+[v _press_ms `us ~T0 @X0 1 s ]
+"38
+[; ;game.c: 38: static void reset_menu(void) {
+[v _reset_menu `(v ~T0 @X0 1 sf ]
+{
+[e :U _reset_menu ]
+[f ]
+"39
+[; ;game.c: 39:     axis_ms = direction = 0;
+[e = _axis_ms = _direction -> -> 0 `i `uc ]
+"40
+[; ;game.c: 40:     press_ms = 0;
+[e = _press_ms -> -> 0 `i `us ]
+"41
+[; ;game.c: 41:     game.stage = 0;
+[e = . _game 11 -> -> 0 `i `uc ]
+"42
+[; ;game.c: 42: }
+[e :UE 9 ]
+}
+"44
+[; ;game.c: 44: static void finish(void) {
+[v _finish `(v ~T0 @X0 1 sf ]
+{
+[e :U _finish ]
+[f ]
+"45
+[; ;game.c: 45:     servo_stop();
+[e ( _servo_stop ..  ]
+"46
+[; ;game.c: 46:     game.record = game.score > game.best;
+[e = . _game 5 -> -> > . _game 14 . _game 15 `i `uc ]
+"47
+[; ;game.c: 47:     if (game.record)
+[e $ ! != -> . _game 5 `i -> 0 `i 11  ]
+"48
+[; ;game.c: 48:         records[game.mode] = game.best = game.score;
+[e = *U + &U _records * -> . _game 1 `ux -> -> # *U &U _records `ui `ux = . _game 15 . _game 14 ]
+[e :U 11 ]
+"49
+[; ;game.c: 49:     game.state = GAME_OVER;
+[e = . _game 0 -> . `E36 3 `uc ]
+"50
+[; ;game.c: 50:     game.count = 5;
+[e = . _game 6 -> -> 5 `i `uc ]
+"51
+[; ;game.c: 51:     elapsed = 0;
+[e = _elapsed -> -> 0 `i `us ]
+"52
+[; ;game.c: 52: }
+[e :UE 10 ]
+}
+"56
+[; ;game.c: 56: static uint8_t confirm_mode(uint8_t x, uint8_t button, uint8_t pressed) {
+[v _confirm_mode `(uc ~T0 @X0 1 sf3`uc`uc`uc ]
+{
+[e :U _confirm_mode ]
+[v _x `uc ~T0 @X0 1 r1 ]
+[v _button `uc ~T0 @X0 1 r2 ]
+[v _pressed `uc ~T0 @X0 1 r3 ]
+[f ]
+"57
+[; ;game.c: 57:     uint8_t neutral = x >= 90 && x <= 166;
+[v _neutral `uc ~T0 @X0 1 a ]
+[e = _neutral -> -> && >= -> _x `i -> 90 `i <= -> _x `i -> 166 `i `i `uc ]
+"58
+[; ;game.c: 58:     uint8_t side = x < 68 ? CLASSIC : (x > 188 ? TIME_ATTACK : 0);
+[v _side `uc ~T0 @X0 1 a ]
+[e = _side -> ? < -> _x `i -> 68 `i : . `E36 1 ? > -> _x `i -> 188 `i : . `E36 2 -> 0 `i `uc ]
+"60
+[; ;game.c: 60:     if (game.stage == 4) {
+[e $ ! == -> . _game 11 `i -> 4 `i 13  ]
+{
+"61
+[; ;game.c: 61:         if (!neutral || ++press_ms > 1500) {
+[e $ ! || ! != -> _neutral `i -> 0 `i > -> =+ _press_ms -> -> 1 `i `us `ui -> -> 1500 `i `ui 14  ]
+{
+"62
+[; ;game.c: 62:             reset_menu();
+[e ( _reset_menu ..  ]
+"63
+[; ;game.c: 63:         } else if (!button) {
+}
+[e $U 15  ]
+[e :U 14 ]
+[e $ ! ! != -> _button `i -> 0 `i 16  ]
+{
+"64
+[; ;game.c: 64:             if (press_ms >= 60)
+[e $ ! >= -> _press_ms `ui -> -> 60 `i `ui 17  ]
+"65
+[; ;game.c: 65:                 return 1;
+[e ) -> -> 1 `i `uc ]
+[e $UE 12  ]
+[e :U 17 ]
+"66
+[; ;game.c: 66:             game.stage = 3;
+[e = . _game 11 -> -> 3 `i `uc ]
+"67
+[; ;game.c: 67:         }
+}
+[e :U 16 ]
+[e :U 15 ]
+"68
+[; ;game.c: 68:         return 0;
+[e ) -> -> 0 `i `uc ]
+[e $UE 12  ]
+"69
+[; ;game.c: 69:     }
+}
+[e :U 13 ]
+"70
+[; ;game.c: 70:     if (button) {
+[e $ ! != -> _button `i -> 0 `i 18  ]
+{
+"71
+[; ;game.c: 71:         if (game.stage == 3 && pressed && neutral) {
+[e $ ! && && == -> . _game 11 `i -> 3 `i != -> _pressed `i -> 0 `i != -> _neutral `i -> 0 `i 19  ]
+{
+"72
+[; ;game.c: 72:             game.stage = 4;
+[e = . _game 11 -> -> 4 `i `uc ]
+"73
+[; ;game.c: 73:             press_ms = 0;
+[e = _press_ms -> -> 0 `i `us ]
+"74
+[; ;game.c: 74:         } else {
+}
+[e $U 20  ]
+[e :U 19 ]
+{
+"75
+[; ;game.c: 75:             reset_menu();
+[e ( _reset_menu ..  ]
+"76
+[; ;game.c: 76:         }
+}
+[e :U 20 ]
+"77
+[; ;game.c: 77:         return 0;
+[e ) -> -> 0 `i `uc ]
+[e $UE 12  ]
+"78
+[; ;game.c: 78:     }
+}
+[e :U 18 ]
+"79
+[; ;game.c: 79:     if (game.stage == 0 || game.stage == 2) {
+[e $ ! || == -> . _game 11 `i -> 0 `i == -> . _game 11 `i -> 2 `i 21  ]
+{
+"80
+[; ;game.c: 80:         if (!neutral)
+[e $ ! ! != -> _neutral `i -> 0 `i 22  ]
+"81
+[; ;game.c: 81:             axis_ms = 0;
+[e = _axis_ms -> -> 0 `i `uc ]
+[e $U 23  ]
+"82
+[; ;game.c: 82:         else if (++axis_ms >= 150) {
+[e :U 22 ]
+[e $ ! >= -> =+ _axis_ms -> -> 1 `i `uc `i -> 150 `i 24  ]
+{
+"83
+[; ;game.c: 83:             game.stage++;
+[e ++ . _game 11 -> -> 1 `i `Vuc ]
+"84
+[; ;game.c: 84:             axis_ms = 0;
+[e = _axis_ms -> -> 0 `i `uc ]
+"85
+[; ;game.c: 85:         }
+}
+[e :U 24 ]
+[e :U 23 ]
+"86
+[; ;game.c: 86:         return 0;
+[e ) -> -> 0 `i `uc ]
+[e $UE 12  ]
+"87
+[; ;game.c: 87:     }
+}
+[e :U 21 ]
+"88
+[; ;game.c: 88:     if (!side || side != direction) {
+[e $ ! || ! != -> _side `i -> 0 `i != -> _side `i -> _direction `i 25  ]
+{
+"89
+[; ;game.c: 89:         direction = side;
+[e = _direction _side ]
+"90
+[; ;game.c: 90:         axis_ms = 0;
+[e = _axis_ms -> -> 0 `i `uc ]
+"91
+[; ;game.c: 91:     } else if (++axis_ms >= 80) {
+}
+[e $U 26  ]
+[e :U 25 ]
+[e $ ! >= -> =+ _axis_ms -> -> 1 `i `uc `i -> 80 `i 27  ]
+{
+"92
+[; ;game.c: 92:         game.mode = side;
+[e = . _game 1 _side ]
+"93
+[; ;game.c: 93:         game.stage = 2;
+[e = . _game 11 -> -> 2 `i `uc ]
+"94
+[; ;game.c: 94:         axis_ms = 0;
+[e = _axis_ms -> -> 0 `i `uc ]
+"95
+[; ;game.c: 95:     }
+}
+[e :U 27 ]
+[e :U 26 ]
+"96
+[; ;game.c: 96:     return 0;
+[e ) -> -> 0 `i `uc ]
+[e $UE 12  ]
+"97
+[; ;game.c: 97: }
+[e :UE 12 ]
+}
+"100
+[; ;game.c: 100: static void feed(uint8_t reason) {
+[v _feed `(v ~T0 @X0 1 sf1`uc ]
+{
+[e :U _feed ]
+[v _reason `uc ~T0 @X0 1 r1 ]
+[f ]
+"101
+[; ;game.c: 101:     game.reason = reason;
+[e = . _game 12 _reason ]
+"102
+[; ;game.c: 102:     game.ball = FEEDING;
+[e = . _game 2 -> . `E42 3 `uc ]
+"103
+[; ;game.c: 103:     servo_start();
+[e ( _servo_start ..  ]
+"104
+[; ;game.c: 104: }
+[e :UE 28 ]
+}
+"106
+[; ;game.c: 106: void tick(uint8_t port, uint8_t x, uint8_t button) {
+[v _tick `(v ~T0 @X0 1 ef3`uc`uc`uc ]
+{
+[e :U _tick ]
+[v _port `uc ~T0 @X0 1 r1 ]
+[v _x `uc ~T0 @X0 1 r2 ]
+[v _button `uc ~T0 @X0 1 r3 ]
+[f ]
+"107
+[; ;game.c: 107:     static uint8_t period, stable, bounce;
+[v F105 `uc ~T0 @X0 1 s period ]
+[v F106 `uc ~T0 @X0 1 s stable ]
+[v F107 `uc ~T0 @X0 1 s bounce ]
+"108
+[; ;game.c: 108:     uint8_t hit = scan((uint8_t)~port);
+[v _hit `uc ~T0 @X0 1 a ]
+[e = _hit ( _scan (1 -> ~ -> _port `i `uc ]
+"109
+[; ;game.c: 109:     uint8_t pressed = 0;
+[v _pressed `uc ~T0 @X0 1 a ]
+[e = _pressed -> -> 0 `i `uc ]
+"110
+[; ;game.c: 110:     uint8_t done = servo_tick();
+[v _done `uc ~T0 @X0 1 a ]
+[e = _done ( _servo_tick ..  ]
+"112
+[; ;game.c: 112:     if (++period == 100) {
+[e $ ! == -> =+ F105 -> -> 1 `i `uc `i -> 100 `i 30  ]
+{
+"113
+[; ;game.c: 113:         period = 0;
+[e = F105 -> -> 0 `i `uc ]
+"114
+[; ;game.c: 114:         refresh = 1;
+[e = _refresh -> -> 1 `i `uc ]
+"115
+[; ;game.c: 115:     }
+}
+[e :U 30 ]
+"116
+[; ;game.c: 116:     game.axis = x;
+[e = . _game 8 _x ]
+"117
+[; ;game.c: 117:     game.button = button;
+[e = . _game 9 _button ]
+"118
+[; ;game.c: 118:     game.switches = down;
+[e = . _game 10 _down ]
+"119
+[; ;game.c: 119:     if (button == stable) {
+[e $ ! == -> _button `i -> F106 `i 31  ]
+{
+"120
+[; ;game.c: 120:         bounce = 0;
+[e = F107 -> -> 0 `i `uc ]
+"121
+[; ;game.c: 121:     } else if (++bounce >= 40) {
+}
+[e $U 32  ]
+[e :U 31 ]
+[e $ ! >= -> =+ F107 -> -> 1 `i `uc `i -> 40 `i 33  ]
+{
+"122
+[; ;game.c: 122:         stable = button;
+[e = F106 _button ]
+"123
+[; ;game.c: 123:         bounce = 0;
+[e = F107 -> -> 0 `i `uc ]
+"124
+[; ;game.c: 124:         pressed = stable;
+[e = _pressed F106 ]
+"125
+[; ;game.c: 125:     }
+}
+[e :U 33 ]
+[e :U 32 ]
+"126
+[; ;game.c: 126:     if (!stable) {
+[e $ ! ! != -> F106 `i -> 0 `i 34  ]
+{
+"127
+[; ;game.c: 127:         held = 0;
+[e = _held -> -> 0 `i `us ]
+"128
+[; ;game.c: 128:     }
+}
+[e :U 34 ]
+"130
+[; ;game.c: 130:     if (game.state == MENU) {
+[e $ ! == -> . _game 0 `i -> . `E36 0 `i 35  ]
+{
+"131
+[; ;game.c: 131:         uint8_t confirmed = confirm_mode(x, stable, pressed);
+[v _confirmed `uc ~T0 @X0 1 a ]
+[e = _confirmed ( _confirm_mode (3 , , _x F106 _pressed ]
+"132
+[; ;game.c: 132:         game.best = records[game.mode];
+[e = . _game 15 *U + &U _records * -> . _game 1 `ux -> -> # *U &U _records `ui `ux ]
+"133
+[; ;game.c: 133:         game.seconds = 180;
+[e = . _game 13 -> -> 180 `i `us ]
+"134
+[; ;game.c: 134:         if (confirmed) {
+[e $ ! != -> _confirmed `i -> 0 `i 36  ]
+{
+"135
+[; ;game.c: 135:             game.score = 0;
+[e = . _game 14 -> -> -> 0 `i `l `ul ]
+"136
+[; ;game.c: 136:             game.lives = 3;
+[e = . _game 3 -> -> 3 `i `uc ]
+"137
+[; ;game.c: 137:             game.seconds = 180;
+[e = . _game 13 -> -> 180 `i `us ]
+"138
+[; ;game.c: 138:             game.event = game.record = game.quit = 0;
+[e = . _game 4 = . _game 5 = . _game 7 -> -> 0 `i `uc ]
+"139
+[; ;game.c: 139:             game.ball = READY;
+[e = . _game 2 -> . `E42 0 `uc ]
+"140
+[; ;game.c: 140:             game.count = 3;
+[e = . _game 6 -> -> 3 `i `uc ]
+"141
+[; ;game.c: 141:             elapsed = 0;
+[e = _elapsed -> -> 0 `i `us ]
+"142
+[; ;game.c: 142:             game.reason = 0;
+[e = . _game 12 -> -> 0 `i `uc ]
+"143
+[; ;game.c: 143:             game.state = COUNTDOWN;
+[e = . _game 0 -> . `E36 4 `uc ]
+"144
+[; ;game.c: 144:             servo_prime();
+[e ( _servo_prime ..  ]
+"145
+[; ;game.c: 145:         }
+}
+[e :U 36 ]
+"146
+[; ;game.c: 146:         return;
+[e $UE 29  ]
+"147
+[; ;game.c: 147:     }
+}
+[e :U 35 ]
+"149
+[; ;game.c: 149:     if (game.state == GAME_OVER) {
+[e $ ! == -> . _game 0 `i -> . `E36 3 `i 37  ]
+{
+"150
+[; ;game.c: 150:         if (++elapsed >= 5000) {
+[e $ ! >= -> =+ _elapsed -> -> 1 `i `us `ui -> -> 5000 `i `ui 38  ]
+{
+"151
+[; ;game.c: 151:             game.state = MENU;
+[e = . _game 0 -> . `E36 0 `uc ]
+"152
+[; ;game.c: 152:             reset_menu();
+[e ( _reset_menu ..  ]
+"153
+[; ;game.c: 153:             axis_ms = 0;
+[e = _axis_ms -> -> 0 `i `uc ]
+"154
+[; ;game.c: 154:         } else if (elapsed % 1000u == 0) {
+}
+[e $U 39  ]
+[e :U 38 ]
+[e $ ! == % -> _elapsed `ui -> 1000 `ui -> -> 0 `i `ui 40  ]
+{
+"155
+[; ;game.c: 155:             game.count--;
+[e -- . _game 6 -> -> 1 `i `Vuc ]
+"156
+[; ;game.c: 156:         }
+}
+[e :U 40 ]
+[e :U 39 ]
+"157
+[; ;game.c: 157:         return;
+[e $UE 29  ]
+"158
+[; ;game.c: 158:     }
+}
+[e :U 37 ]
+"161
+[; ;game.c: 161:     if (stable && ++held >= 2000u) {
+[e $ ! && != -> F106 `i -> 0 `i >= -> =+ _held -> -> 1 `i `us `ui -> 2000 `ui 41  ]
+{
+"162
+[; ;game.c: 162:         game.quit = 1;
+[e = . _game 7 -> -> 1 `i `uc ]
+"163
+[; ;game.c: 163:         finish();
+[e ( _finish ..  ]
+"164
+[; ;game.c: 164:         return;
+[e $UE 29  ]
+"165
+[; ;game.c: 165:     }
+}
+[e :U 41 ]
+"167
+[; ;game.c: 167:     if (game.state == COUNTDOWN) {
+[e $ ! == -> . _game 0 `i -> . `E36 4 `i 42  ]
+{
+"168
+[; ;game.c: 168:         if (++elapsed == 1000) {
+[e $ ! == -> =+ _elapsed -> -> 1 `i `us `ui -> -> 1000 `i `ui 43  ]
+{
+"169
+[; ;game.c: 169:             elapsed = 0;
+[e = _elapsed -> -> 0 `i `us ]
+"170
+[; ;game.c: 170:             if (--game.count == 0) {
+[e $ ! == -> =- . _game 6 -> -> 1 `i `Vuc `i -> 0 `i 44  ]
+{
+"171
+[; ;game.c: 171:                 game.state = game.mode;
+[e = . _game 0 . _game 1 ]
+"172
+[; ;game.c: 172:                 feed(1);
+[e ( _feed (1 -> -> 1 `i `uc ]
+"173
+[; ;game.c: 173:             }
+}
+[e :U 44 ]
+"174
+[; ;game.c: 174:         }
+}
+[e :U 43 ]
+"175
+[; ;game.c: 175:         return;
+[e $UE 29  ]
+"176
+[; ;game.c: 176:     }
+}
+[e :U 42 ]
+"179
+[; ;game.c: 179:     if (game.mode == TIME_ATTACK && ++elapsed == 1000) {
+[e $ ! && == -> . _game 1 `i -> . `E36 2 `i == -> =+ _elapsed -> -> 1 `i `us `ui -> -> 1000 `i `ui 45  ]
+{
+"180
+[; ;game.c: 180:         elapsed = 0;
+[e = _elapsed -> -> 0 `i `us ]
+"181
+[; ;game.c: 181:         if (--game.seconds == 0) {
+[e $ ! == -> =- . _game 13 -> -> 1 `i `Vus `ui -> -> 0 `i `ui 46  ]
+{
+"182
+[; ;game.c: 182:             finish();
+[e ( _finish ..  ]
+"183
+[; ;game.c: 183:             return;
+[e $UE 29  ]
+"184
+[; ;game.c: 184:         }
+}
+[e :U 46 ]
+"185
+[; ;game.c: 185:     }
+}
+[e :U 45 ]
+"188
+[; ;game.c: 188:     if (game.ball == FEEDING) {
+[e $ ! == -> . _game 2 `i -> . `E42 3 `i 47  ]
+{
+"189
+[; ;game.c: 189:         if (done)
+[e $ ! != -> _done `i -> 0 `i 48  ]
+"190
+[; ;game.c: 190:             game.ball = PLAYING;
+[e = . _game 2 -> . `E42 1 `uc ]
+[e :U 48 ]
+"191
+[; ;game.c: 191:         return;
+[e $UE 29  ]
+"192
+[; ;game.c: 192:     }
+}
+[e :U 47 ]
+"193
+[; ;game.c: 193:     if (game.ball == RETURNING) {
+[e $ ! == -> . _game 2 `i -> . `E42 2 `i 49  ]
+{
+"194
+[; ;game.c: 194:         if (hit & 0x10)
+[e $ ! != & -> _hit `i -> 16 `i -> 0 `i 50  ]
+"195
+[; ;game.c: 195:             feed(3);
+[e ( _feed (1 -> -> 3 `i `uc ]
+[e :U 50 ]
+"196
+[; ;game.c: 196:         return;
+[e $UE 29  ]
+"197
+[; ;game.c: 197:     }
+}
+[e :U 49 ]
+"200
+[; ;game.c: 200:     if (hit & 0x01) {
+[e $ ! != & -> _hit `i -> 1 `i -> 0 `i 51  ]
+{
+"201
+[; ;game.c: 201:         game.score += 100;
+[e =+ . _game 14 -> -> 100 `i `Vul ]
+"202
+[; ;game.c: 202:         game.event = 1;
+[e = . _game 4 -> -> 1 `i `uc ]
+"203
+[; ;game.c: 203:     } else if (hit & 0x02) {
+}
+[e $U 52  ]
+[e :U 51 ]
+[e $ ! != & -> _hit `i -> 2 `i -> 0 `i 53  ]
+{
+"204
+[; ;game.c: 204:         game.score += 300;
+[e =+ . _game 14 -> -> 300 `i `Vul ]
+"205
+[; ;game.c: 205:         game.event = 2;
+[e = . _game 4 -> -> 2 `i `uc ]
+"206
+[; ;game.c: 206:     } else if (hit & 0x04) {
+}
+[e $U 54  ]
+[e :U 53 ]
+[e $ ! != & -> _hit `i -> 4 `i -> 0 `i 55  ]
+{
+"207
+[; ;game.c: 207:         game.score += 500;
+[e =+ . _game 14 -> -> 500 `i `Vul ]
+"208
+[; ;game.c: 208:         game.event = 3;
+[e = . _game 4 -> -> 3 `i `uc ]
+"209
+[; ;game.c: 209:     } else if (hit & 0x08) {
+}
+[e $U 56  ]
+[e :U 55 ]
+[e $ ! != & -> _hit `i -> 8 `i -> 0 `i 57  ]
+{
+"210
+[; ;game.c: 210:         game.event = 4;
+[e = . _game 4 -> -> 4 `i `uc ]
+"211
+[; ;game.c: 211:         if (game.mode == CLASSIC && --game.lives == 0)
+[e $ ! && == -> . _game 1 `i -> . `E36 1 `i == -> =- . _game 3 -> -> 1 `i `Vuc `i -> 0 `i 58  ]
+"212
+[; ;game.c: 212:             finish();
+[e ( _finish ..  ]
+[e $U 59  ]
+"213
+[; ;game.c: 213:         else
+[e :U 58 ]
+"214
+[; ;game.c: 214:             feed(2);
+[e ( _feed (1 -> -> 2 `i `uc ]
+[e :U 59 ]
+"215
+[; ;game.c: 215:         return;
+[e $UE 29  ]
+"216
+[; ;game.c: 216:     } else {
+}
+[e $U 60  ]
+[e :U 57 ]
+{
+"218
+[; ;game.c: 218:         return;
+[e $UE 29  ]
+"219
+[; ;game.c: 219:     }
+}
+[e :U 60 ]
+[e :U 56 ]
+[e :U 54 ]
+[e :U 52 ]
+"221
+[; ;game.c: 221:     if (hit & 0x10)
+[e $ ! != & -> _hit `i -> 16 `i -> 0 `i 61  ]
+"222
+[; ;game.c: 222:         feed(3);
+[e ( _feed (1 -> -> 3 `i `uc ]
+[e $U 62  ]
+"223
+[; ;game.c: 223:     else
+[e :U 61 ]
+"224
+[; ;game.c: 224:         game.ball = RETURNING;
+[e = . _game 2 -> . `E42 2 `uc ]
+[e :U 62 ]
+"225
+[; ;game.c: 225: }
+[e :UE 29 ]
+}
